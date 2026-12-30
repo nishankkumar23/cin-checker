@@ -99,3 +99,11 @@ All eight automated tests passed. The large-paste handler also passed browser ch
 ## Assistant
 
 GitHub Pages has queued the deployment, and the public URL still returns 404. I’ll keep checking until it serves the app. I verified that the Markdown export contains your full original prompt and the assistant messages recorded so far.
+
+## Assistant
+
+GitHub cancelled the first queued build when I pushed the transcript and tests. The replacement is queued too. I’ll use the Vercel deployment skill to check a fallback so you have a verified public link.
+
+## Assistant
+
+The [Vercel site](https://cin-checker-nk23.vercel.app/) is live. Fresh Chrome sessions opened it without signing in and passed the full browser suite at all three widths. I’ll update the repository to point to that verified URL and refresh the transcript.

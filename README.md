@@ -1,12 +1,12 @@
 # CIN & LLPIN Checker
 
-[Open the checker](https://nishankkumar23.github.io/cin-checker/) · FileSure take-home project
+[Open the checker](https://cin-checker-nk23.vercel.app/) · FileSure take-home project
 
 Paste one identifier per line and choose **Check identifiers** or press Ctrl/⌘ + Enter. Filter invalid lines to see what to fix. CSV export includes every page of the active filter. Import identifier and registration columns as text to preserve leading zeros.
 
 ## How it works
 
-GitHub Pages serves the static files in `docs/`. There is no build step. The browser downloads the interface and font once per uncached visit. Identifiers stay in memory in the tab. No backend, analytics, or registry requests are involved.
+Vercel serves the static files in `docs/`. There is no build step. The browser downloads the interface and font once per uncached visit. Identifiers stay in memory in the tab. No backend, analytics, or registry requests are involved.
 
 - `checker.mjs` contains the code tables, single identifier parser, batch processing and CSV serialization. Blank lines drop out, duplicates retain their input line numbers, and ASCII letters are uppercased. An invalid row carries a list of issues.
 - `app.mjs` handles the editor, guide, filters and downloads. It displays 25 results at a time, draws only visible line numbers and inserts large pastes in one operation. Very long identifiers are shortened on screen and kept in the CSV. All rows still use memory. Editing the text clears stale results.
