@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CIN &amp; LLPIN Checker | FileSure</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <img src="mark.svg" width="34" alt="" />FileSure
+        </div>
+        <button id="guide"><i data-icon="book"></i>Format guide</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>CIN &amp; LLPIN <span>Checker</span></h1>
+        <p>
+          Check formats and decode Indian company and LLP identifiers in bulk.
+        </p>
+      </div>
+      <section id="editor">
+        <div class="bar">
+          <label for="ids">Enter CINs or LLPINs</label
+          ><button id="example"><i data-icon="spark"></i>Try sample</button>
+        </div>
+        <div class="field">
+          <div id="numbers" aria-hidden="true"></div>
+          <textarea
+            id="ids"
+            wrap="off"
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="characters"
+            aria-describedby="help"
+            placeholder="L17110MH1973PLC019786&#10;AAA-1234&#10;U72900KA2015PTC082345"
+          ></textarea>
+        </div>
+        <div class="meta">
+          <span id="help">One identifier per line</span><span id="count"></span
+          ><button id="clear" hidden>Clear</button>
+        </div>
+        <div class="actions">
+          <small><i data-icon="lock"></i> Your data stays in this browser</small
+          ><button class="primary" id="run" disabled>
+            Check identifiers <i data-icon="arrow"></i>
+          </button>
+        </div>
+      </section>
+      <div id="status" role="status" class="sr"></div>
+      <section id="results" hidden>
+        <div class="bar">
+          <h2>Results</h2>
+          <button id="download"><i data-icon="down"></i>Export CSV</button>
+        </div>
+        <div id="filters"></div>
+        <div id="rows"></div>
+        <div id="pages" class="bar">
+          <button id="prev">Previous</button><span id="page"></span
+          ><button id="next">Next</button>
+        </div>
+      </section>
+      <div id="examples">
+        <article>
+          <h2><i data-icon="building"></i> CIN <em>21 characters</em></h2>
+          <p>Corporate Identity Number</p>
+          <div class="parts">
+            <b>L<small>Listing</small></b
+            ><b>17110<small>Industry</small></b
+            ><b>MH<small>State</small></b
+            ><b>1973<small>Year</small></b
+            ><b>PLC<small>Type</small></b
+            ><b>019786<small>Registration</small></b>
+          </div>
+        </article>
+        <article>
+          <h2><i data-icon="people"></i> LLPIN <em>8 characters</em></h2>
+          <p>LLP Identification Number</p>
+          <div class="parts llp">
+            <b>AAA<small>Letters</small></b
+            >–<b>1234<small>Digits</small></b>
+          </div>
+        </article>
+      </div>
+      <footer>
+        Checks format only. Registration and current status require an MCA
+        lookup.
+      </footer>
+    </main>
+    <dialog>
+      <div class="bar">
+        <h2>Format guide</h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <h3>CIN · L17110MH1973PLC019786</h3>
+      <p>
+        L means listed and U means unlisted. Next come five industry digits, two
+        state letters, the incorporation year, three company type letters and
+        six registration digits.
+      </p>
+      <p>
+        This example describes a listed public limited company incorporated in
+        1973 with state code MH (Maharashtra).
+      </p>
+      <details>
+        <summary>Company type codes</summary>
+        <div id="types"></div>
+      </details>
+      <details>
+        <summary>Accepted state and territory codes</summary>
+        <div id="states"></div>
+      </details>
+      <h3>LLPIN · AAA-1234</h3>
+      <p>
+        Three letters, a hyphen and four digits identify a limited liability
+        partnership. Listing does not apply. State and incorporation year are
+        not encoded.
+      </p>
+      <h3>What gets checked?</h3>
+      <p>
+        Blank lines and surrounding spaces are ignored. Lowercase letters are
+        accepted. We check structure, known codes and years from 1850 through
+        the current year. Industry and registration digits are checked for
+        length only. A valid format does not establish registration.
+      </p>
+    </dialog>
+  </body>
+</html>
